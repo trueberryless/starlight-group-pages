@@ -102,9 +102,9 @@ describe("slugToHref", () => {
     expect(
       slugToHref("", createContext({ base: "/docs", trailingSlash: "never" }))
     ).toBe("/docs");
-    expect(slugToHref("guides", createContext({ trailingSlash: "always" }))).toBe(
-      "/guides/"
-    );
+    expect(
+      slugToHref("guides", createContext({ trailingSlash: "always" }))
+    ).toBe("/guides/");
   });
 
   test("formats file paths", () => {

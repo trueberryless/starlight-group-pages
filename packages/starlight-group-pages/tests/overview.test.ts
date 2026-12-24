@@ -229,9 +229,8 @@ describe("getDirectoryOverview", () => {
   });
 
   test("uses the title of the index page", () => {
-    expect(
-      getDirectoryOverview("guides/advanced", getOptions())
-        .title
-    ).toBe("Advanced");
+    expect(getDirectoryOverview("guides/advanced", getOptions()).title).toBe(
+      "Advanced"
+    );
   });
 });
