@@ -97,9 +97,9 @@ describe("getSidebarOverviews", () => {
     const inner = createGroup("Inner", [createLink("/guides/a/")]);
     const outer = createGroup("Outer", [inner]);
 
-    expect(getSidebarOverviews([outer], options).map(({ group }) => group)).toEqual(
-      [outer]
-    );
+    expect(
+      getSidebarOverviews([outer], options).map(({ group }) => group)
+    ).toEqual([outer]);
   });
 
   test("ignores excluded directories", () => {
@@ -155,9 +155,7 @@ describe("addGroupPageLinks", () => {
         label: "Overview",
       })
     ).toBe(true);
-    expect(guides.entries[0]).toEqual(
-      createLink("/guides/", "Overview", true)
-    );
+    expect(guides.entries[0]).toEqual(createLink("/guides/", "Overview", true));
   });
 
   test("does not add a link when the group already links to the overview page", () => {
@@ -242,9 +240,14 @@ describe("addGroupPageLinks with the label mode", () => {
 
 describe("isSidebarGroupOpen", () => {
   test("opens expanded groups and groups containing the current page", () => {
-    const collapsed = { ...createGroup("A", [createLink("/a/")]), collapsed: true };
+    const collapsed = {
+      ...createGroup("A", [createLink("/a/")]),
+      collapsed: true,
+    };
 
-    expect(isSidebarGroupOpen(createGroup("A", [createLink("/a/")]))).toBe(true);
+    expect(isSidebarGroupOpen(createGroup("A", [createLink("/a/")]))).toBe(
+      true
+    );
     expect(isSidebarGroupOpen(collapsed)).toBe(false);
     expect(
       isSidebarGroupOpen({

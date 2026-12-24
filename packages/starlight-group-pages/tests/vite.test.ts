@@ -39,7 +39,11 @@ describe("getContext", () => {
         },
         astroConfig as never
       )
-    ).toMatchObject({ defaultLocale: undefined, hasRootLocale: true, locales: ["fr"] });
+    ).toMatchObject({
+      defaultLocale: undefined,
+      hasRootLocale: true,
+      locales: ["fr"],
+    });
 
     expect(
       getContext(
@@ -49,12 +53,16 @@ describe("getContext", () => {
         },
         astroConfig as never
       )
-    ).toMatchObject({ defaultLocale: "en", hasRootLocale: false, locales: ["en", "fr"] });
+    ).toMatchObject({
+      defaultLocale: "en",
+      hasRootLocale: false,
+      locales: ["en", "fr"],
+    });
   });
 
   test("respects the pagination option", () => {
-    expect(getContext({ pagination: false }, astroConfig as never).pagination).toBe(
-      false
-    );
+    expect(
+      getContext({ pagination: false }, astroConfig as never).pagination
+    ).toBe(false);
   });
 });

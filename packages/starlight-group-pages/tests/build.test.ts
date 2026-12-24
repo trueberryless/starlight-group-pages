@@ -1,6 +1,5 @@
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-
 import { beforeAll, describe, expect, test } from "vitest";
 
 import {
@@ -126,7 +125,9 @@ describe("basic", () => {
       prev: { href: "/", label: "Home" },
     });
     expect(
-      getPagination(readFixtureOutput("basic", "guides/installation/index.html"))
+      getPagination(
+        readFixtureOutput("basic", "guides/installation/index.html")
+      )
     ).toEqual({
       next: { href: "/guides/deployment/", label: "Deployment" },
       prev: { href: "/guides/", label: "Overview" },
@@ -152,7 +153,9 @@ describe("basic", () => {
 
   test("does not render overview cards on other pages", () => {
     expect(
-      getOverviewCards(readFixtureOutput("basic", "guides/installation/index.html"))
+      getOverviewCards(
+        readFixtureOutput("basic", "guides/installation/index.html")
+      )
     ).toEqual([]);
     expect(getOverviewCards(readFixtureOutput("basic", "index.html"))).toEqual(
       []
@@ -192,7 +195,11 @@ describe("no-sidebar", () => {
     expect(getPageTitle(html)).toBe("guides");
     expect(getSidebarLinks(html).slice(0, 2)).toEqual([
       { href: "/guides/", isCurrent: true, label: "Overview" },
-      { href: "/guides/installation/", isCurrent: false, label: "Installation" },
+      {
+        href: "/guides/installation/",
+        isCurrent: false,
+        label: "Installation",
+      },
     ]);
   });
 });
@@ -299,12 +306,19 @@ describe("manual-sidebar", () => {
         title: "Advanced guides",
       },
       { description: undefined, href: "/guides/next/", title: "Next" },
-      { description: undefined, href: "https://astro.build", title: "External" },
+      {
+        description: undefined,
+        href: "https://astro.build",
+        title: "External",
+      },
     ]);
   });
 
   test("does not add overview links to groups spanning multiple directories", () => {
-    const html = readFixtureOutput("manual-sidebar", "getting-started/index.html");
+    const html = readFixtureOutput(
+      "manual-sidebar",
+      "getting-started/index.html"
+    );
     const labels = getSidebarLinks(html).map(({ label }) => label);
 
     expect(labels.slice(0, 2)).toEqual(["Getting Started", "Installation"]);
@@ -313,7 +327,9 @@ describe("manual-sidebar", () => {
 
   test("respects pagination frontmatter overrides", () => {
     expect(
-      getPagination(readFixtureOutput("manual-sidebar", "guides/next/index.html"))
+      getPagination(
+        readFixtureOutput("manual-sidebar", "guides/next/index.html")
+      )
     ).toEqual({ next: { href: "https://astro.build", label: "External" } });
   });
 
@@ -450,7 +466,10 @@ describe("sidebar-label", () => {
   });
 
   test("turns group labels into links to their group page", () => {
-    const html = readFixtureOutput("sidebar-label", "guides/installation/index.html");
+    const html = readFixtureOutput(
+      "sidebar-label",
+      "guides/installation/index.html"
+    );
 
     expect(getSidebarLinks(html)).toEqual([
       { href: "/", isCurrent: false, label: "Home" },
@@ -508,7 +527,9 @@ describe("generate-id", () => {
       title: "Advanced",
     });
     expect(
-      getPageTitle(readFixtureOutput("generate-id", "guides/advanced/index.html"))
+      getPageTitle(
+        readFixtureOutput("generate-id", "guides/advanced/index.html")
+      )
     ).toBe("Advanced");
   });
 });
