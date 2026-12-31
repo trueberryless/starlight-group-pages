@@ -1,5 +1,15 @@
 # starlight-group-pages
 
+## 0.2.2
+
+### Patch Changes
+
+- [#63](https://github.com/trueberryless/starlight-group-pages/pull/63) [`e32ce07`](https://github.com/trueberryless/starlight-group-pages/commit/e32ce07010017168e48670bf848babcb1bc9c39b) Thanks [@trueberryless](https://github.com/trueberryless)! - Lowers the minimum supported Node.js version to `22.12.0`.
+
+- [#63](https://github.com/trueberryless/starlight-group-pages/pull/63) [`e32ce07`](https://github.com/trueberryless/starlight-group-pages/commit/e32ce07010017168e48670bf848babcb1bc9c39b) Thanks [@trueberryless](https://github.com/trueberryless)! - Removes test files from the published package.
+
+- [#63](https://github.com/trueberryless/starlight-group-pages/pull/63) [`e32ce07`](https://github.com/trueberryless/starlight-group-pages/commit/e32ce07010017168e48670bf848babcb1bc9c39b) Thanks [@trueberryless](https://github.com/trueberryless)! - Fixes duplicate heading IDs on overview pages with groups sharing the same label.
+
 ## 0.2.1
 
 ### Patch Changes
