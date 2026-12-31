@@ -4,18 +4,27 @@ import config from "virtual:starlight-group-pages/config";
 
 import type { OverviewEntry } from "../libs/overview";
 import {
-  getHeadingId,
+  getHeadingIds,
   getHeadingTag,
   getLinkCardProps,
   getOverviewSections,
+  getPageHeadingIds,
 } from "../libs/sections";
 
 interface Props {
   entries: OverviewEntry[];
+  headingIds?: ReturnType<typeof getHeadingIds>;
   level?: number;
 }
 
-const { entries, level = 2 } = Astro.props;
+const {
+  entries,
+  headingIds = getHeadingIds(
+    entries,
+    getPageHeadingIds(Astro.locals.starlightRoute)
+  ),
+  level = 2,
+} = Astro.props;
 
 const sections = getOverviewSections(entries);
 const Heading = getHeadingTag(level);
@@ -31,10 +40,14 @@ const Links = config.layout === "grid" ? CardGrid : Fragment;
     </Links>
   ) : (
     <>
-      <Heading id={getHeadingId(section.group.label)}>
+      <Heading id={headingIds.get(section.group)}>
         {section.group.label}
       </Heading>
-      <Astro.self entries={section.group.entries} level={level + 1} />
+      <Astro.self
+        entries={section.group.entries}
+        headingIds={headingIds}
+        level={level + 1}
+      />
     </>
   )
 )}

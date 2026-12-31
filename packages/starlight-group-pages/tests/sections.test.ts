@@ -1,9 +1,10 @@
 import { describe, expect, test } from "vitest";
 
-import type { OverviewLink } from "../libs/overview";
+import type { OverviewGroup, OverviewLink } from "../libs/overview";
 import {
   escapeHtml,
   getHeadingId,
+  getHeadingIds,
   getHeadingTag,
   getLinkCardProps,
   getOverviewSections,
@@ -72,6 +73,36 @@ describe("getHeadingId", () => {
     expect(getHeadingId("Advanced Guides")).toBe("advanced-guides");
     expect(getHeadingId("Guías avanzadas!")).toBe("guias-avanzadas");
     expect(getHeadingId("概览")).toBe("概览");
+  });
+});
+
+describe("getHeadingIds", () => {
+  function createOverviewGroup(
+    label: string,
+    entries: OverviewGroup[] = []
+  ): OverviewGroup {
+    return { type: "group", label, entries };
+  }
+
+  test("numbers repeated labels in document order", () => {
+    const nested = createOverviewGroup("Advanced");
+    const first = createOverviewGroup("Guides", [nested]);
+    const second = createOverviewGroup("Advanced");
+    const third = createOverviewGroup("Advanced 1");
+
+    const ids = getHeadingIds([first, second, third], new Set());
+
+    expect(
+      [first, nested, second, third].map((group) => ids.get(group))
+    ).toEqual(["guides", "advanced", "advanced-1", "advanced-1-1"]);
+  });
+
+  test("avoids the IDs already used on the page", () => {
+    const group = createOverviewGroup("Guides");
+    const usedIds = new Set(["guides"]);
+
+    expect(getHeadingIds([group], usedIds).get(group)).toBe("guides-1");
+    expect(getHeadingIds([group], usedIds).get(group)).toBe("guides-2");
   });
 });
 
